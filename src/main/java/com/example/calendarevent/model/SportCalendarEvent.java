@@ -1,4 +1,4 @@
-package com.example.calendar.model;
+package com.example.calendarevent.model;
 
 import lombok.*;
 import jakarta.persistence.*;
