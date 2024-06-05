@@ -16,4 +16,6 @@ public interface SportCalendarRepository extends JpaRepository<SportCalendarEven
     @Query("SELECT sce FROM SportCalendarEvent sce WHERE sce.date = ?1")
     List<SportCalendarEvent> findByDate(Date date);
 
+    @Query("SELECT sce FROM SportCalendarEvent sce WHERE sce.siteId= ?1")
+    List<SportCalendarEvent> findBySiteId(String siteId);
 }

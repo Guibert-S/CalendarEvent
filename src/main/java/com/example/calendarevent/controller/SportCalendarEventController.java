@@ -80,6 +80,17 @@ public class SportCalendarEventController {
         }
     }
 
+    @GetMapping("/Bysiteid/{site_id}")
+    public ResponseEntity<List<SportCalendarEvent>> getSportCalendarEventsBySiteId(@PathVariable("site_id") String siteId) {
+        try {
+            List<SportCalendarEvent> events = repository.findBySiteId(siteId);
+            return new ResponseEntity<>(events, HttpStatus.OK);
+        } catch (Exception e) {
+            // Handle parsing exception appropriately (e.g., return bad request)
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+    }
+
 
 
 }
